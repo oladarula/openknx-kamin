@@ -27,7 +27,7 @@ Versions checked (2026-11-29): OAM-RaumController `8c92fbf`, OFM-SensorModule `c
 |---|---|---|
 | Raspberry Pi Pico (RP2040) | controller | |
 | OpenKNX **PiPico-BCU-Connector** | carrier Pico ↔ BCU | hardware target `DEVICE_PIPICO_BCU_CONNECTOR` exists |
-| KNX bus coupling unit with TP-UART (e.g. Siemens UP 117) | bus connection + power | **check current budget** (see open points) |
+| OpenKNX **NanoBCU** (NCN5120) | bus connection + 3.3 V supply | up to 20 mA bus current, about 80–100 mA at 3.3 V; kit or assembled from the Ing-Dom shop |
 | MAX31865 breakout for PT100 (430 Ω reference resistor!) | PT100 readout | Adafruit board ships with 430 Ω (PT100) or 4.3 kΩ (PT1000) depending on version |
 | Sensirion SDP810-125Pa (or SDP31/SDP32) | chimney draft | SDP810 ±125 Pa, hose ports |
 | silicone/metal tube, T-piece | pressure tap at the flue pipe | sensor outside the hot zone, mind condensate |
@@ -39,7 +39,7 @@ Versions checked (2026-11-29): OAM-RaumController `8c92fbf`, OFM-SensorModule `c
 |---|---|---|
 | KNX UART TX / RX | GP0 / GP1 | HardwareConfig PiPico-BCU-Connector |
 | Prog LED / prog button / save IRQ | GP21 / GP22 / GP20 | same |
-| SPI0 MISO / CS / SCK / MOSI (MAX31865) | GP16 / GP17 / GP18 / GP19 | chosen freely, still to check against the connector schematic |
+| SPI0 MISO / CS / SCK / MOSI (MAX31865) | GP16 / GP17 / GP18 / GP19 | valid SPI0 pins, not used by the connector's hardware config |
 | I²C SDA / SCL (SDP8xx) | open | check which Wire bus the sensor module uses for this target |
 
 ## Build
@@ -59,7 +59,8 @@ See [`platformio.kamin.ini`](platformio.kamin.ini): an extra environment for OAM
 
 ## Open points
 
-- BCU current budget: Pico about 25 mA, MAX31865 about 2–3 mA, SDP810 about 4 mA. Is that within what the BCU supplies?
+- Current budget: Pico about 25 mA, MAX31865 about 2–3 mA, SDP810 about 4 mA, well within the NanoBCU's 80–100 mA at 3.3 V (J3 closed = 20 mA bus current, the default).
+- Never connect USB and KNX at the same time without a USB isolator (PiPico-BCU-Connector wiki).
 - PT100 2-, 3- or 4-wire? Count the probe's wires.
 - Measure the probe cold (PT100: about 108 Ω at 20 °C).
 - Driver accuracy above 200 °C (Callendar-Van-Dusen with A/B only is fine above 0 °C).
