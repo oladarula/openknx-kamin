@@ -57,6 +57,14 @@ See [`platformio.kamin.ini`](platformio.kamin.ini): an extra environment for OAM
 2. **Chimney draft**: driver `SensorSDP8xx` modelled on `SensorMAX31865`/`SensorSHT3x` in a fork of OGM-SensorDevices, plus a differential-pressure measurement (Pa, DPT 9.006) in OFM-SensorModule. See [`docs/chimney-draft.md`](docs/chimney-draft.md).
 3. Installation, calibration (zero point with a cold fireplace), HA integration, maybe an upstream PR to OpenKNX.
 
+## Fallback for the temperature: PT100 on the existing MDT SCN-RT2UP
+
+The MDT device (1.1.51, 4/1/87) only accepts PT1000 and measures -20 to +100 °C. Put a 0.1 % TK25 resistor (1 kΩ, or 909 Ω) in series with the PT100: the MDT then sees a PT1000 scaled down by 10, roughly `shown ≈ 25.6 °C + actual/10` with 1 kΩ. Its 100 °C limit then corresponds to about 700 °C in the flue (typical wood-stove flue gas: about 150–400 °C).
+
+- Resolution and accuracy get 10× worse (0.2 K send step → 2 °C, ±0.5 K → about ±5 °C).
+- Convert back in HA: reading → PT1000 resistance → minus the series resistor → PT100 temperature (Callendar-Van-Dusen); calibrate once with a cold fireplace against room temperature.
+- Would make phase 1 unnecessary; OpenKNX then only for the chimney draft.
+
 ## Open points
 
 - Current budget: Pico about 25 mA, MAX31865 about 2–3 mA, SDP810 about 4 mA, well within the NanoBCU's 80–100 mA at 3.3 V (J3 closed = 20 mA bus current, the default).
