@@ -53,7 +53,7 @@ See [`platformio.kamin.ini`](platformio.kamin.ini): an extra environment for OAM
 
 ## Phases
 
-1. **PT100 only**: Pico + BCU + MAX31865 with the existing probe, values in ETS/HA. No custom code.
+1. **PT100 only**: Pico + NanoBCU + MAX31865 with the existing probe, values in ETS/HA. No custom code. Parts: [`docs/phase1-bom.md`](docs/phase1-bom.md).
 2. **Chimney draft**: driver `SensorSDP8xx` modelled on `SensorMAX31865`/`SensorSHT3x` in a fork of OGM-SensorDevices, plus a differential-pressure measurement (Pa, DPT 9.006) in OFM-SensorModule. See [`docs/chimney-draft.md`](docs/chimney-draft.md).
 3. Installation, calibration (zero point with a cold fireplace), HA integration, maybe an upstream PR to OpenKNX.
 
