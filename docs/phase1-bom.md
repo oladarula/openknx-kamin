@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | Raspberry Pi Pico (RP2040, plain, not W, not Pico 2) | the build target is RP2040 | any electronics shop |
 | 1 | PiPico-BCU-Connector PCB (V00.04 or later) | V00.03 has a bug in reset/prog buttons | Ing-Dom shop (muster.ing-dom.de) or own order from the KiCad/Gerber files in OpenKNX/OpenKNX `Hardware/OpenKNX/PiPico_BCU_Connector` |
-| 1 | NanoBCU (NCN5120) | kit (bottom parts to solder) or fully assembled | Ing-Dom / sirsydom shop, see OpenKNX forum "Sammelbestellung NanoBCU" |
+| 1 | NanoBCU V2, NCN5130 preferred, **3.3 V variant** | the connector feeds the Pico only from the BCU 3.3 V rail (VCC2 is not connected on the board); 3.3 V variant is the safe choice. Kit or fully assembled | Ing-Dom / sirsydom shop, see OpenKNX forum "Sammelbestellung NanoBCU" |
 | 1 | WAGO 243-131 KNX terminal (J1) | | Reichelt |
 | 4 | tact switches (SW1–SW4), e.g. XUNPU TS-1089S-02526 | | |
 | 2 | 330 pF capacitors (C1, C2), resistors R1–R6, LEDs D1–D3 | values per connector BOM/schematic | |
