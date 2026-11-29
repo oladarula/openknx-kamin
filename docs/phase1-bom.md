@@ -1,6 +1,6 @@
 # Phase 1 parts list (PT100 only)
 
-Status 2026-11-29: NanoBCU, PiPico-BCU-Connector, Pico and WAGO parts ordered.
+Status 2026-11-29: all phase 1 parts ordered.
 
 R = Reichelt. Links checked 2026-11-29; prices and stock not checked.
 
