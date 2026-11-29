@@ -11,7 +11,7 @@ R = Reichelt. Links checked 2026-11-29; prices and stock not checked.
 | 1 | Raspberry Pi Pico (RP2040, plain, not W, not Pico 2) | the build target is RP2040 | R | ordered |
 | 1 | PiPico-BCU-Connector PCB (V00.04 or later) | V00.03 has a bug in reset/prog buttons | Ing-Dom shop (https://muster.ing-dom.de) or own order from the Gerber files in OpenKNX/OpenKNX `Hardware/OpenKNX/PiPico_BCU_Connector` | ordered |
 | 1 | NanoBCU V2, NCN5130 preferred, **3.3 V variant** | the connector feeds the Pico only from the BCU 3.3 V rail (VCC2 is not connected on the board); kit or fully assembled | Ing-Dom shop | ordered |
-| 1 | MAX31865 breakout **for PT100** (430 Ω reference resistor) | Adafruit 3328. **Not** 3648, that one is PT1000. Not at Reichelt | https://www.adafruit.com/product/3328 (or a reseller) | |
+| 1 | MAX31865 breakout **for PT100** (430 Ω reference resistor) | Adafruit 3328. **Not** 3648, that one is PT1000. Not at Reichelt | [Adafruit 3328](https://www.adafruit.com/product/3328) (or a reseller) | |
 
 ## KNX connection (J1)
 
